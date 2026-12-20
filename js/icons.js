@@ -1,4 +1,4 @@
-/* FORS icons — the logo, model icons, and three kinds of avatar (robot, animal, emblem) for each of the 100 agents. */
+/* FORS icons — the logo, model icons, and three kinds of avatar (robot, animal, emblem) for each of the 225 agents. */
 var F = (window.F = window.F || {});
 (function () {
   var INK = '#1b1b20', CREAM = '#fffaf2', PINK = '#ff7f98';
@@ -21,12 +21,13 @@ var F = (window.F = window.F || {});
     core: c(8.3, 8.3, 2.9, 'currentColor') + c(15.7, 8.3, 2.9, 'currentColor') + c(8.3, 15.7, 2.9, 'currentColor') + c(15.7, 15.7, 2.9, 'currentColor'),
     titan: p('M12 2.6 20 7v9.4l-8 4.6-8-4.6V7z', 'none', st(2, 'currentColor')) + p('M8.6 12.2l2.4 2.4 4.5-4.8', 'none', st(2.2, 'currentColor')),
     tsr: [3, 9, 15, 21].map(function (y) { return [3, 9, 15, 21].map(function (x) { return '<rect x="' + (x - 2.1) + '" y="' + (y - 2.1) + '" width="4.2" height="4.2" rx="1.3" fill="currentColor"' + ((x + y) % 12 === 0 ? '' : ' opacity=".55"') + '/>'; }).join(''); }).join(''),
+    jst: c(12, 12, 3.2, 'currentColor') + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return c((12 + Math.cos(a) * 8.4).toFixed(2), (12 + Math.sin(a) * 8.4).toFixed(2), 1.9, 'currentColor', i % 2 ? ' opacity=".6"' : ''); }).join('') + c(12, 12, 6, 'none', st(1.2, 'currentColor') + ' opacity=".5"'),
     omega: p('M3.5 18.5h17M4.6 15.5 3.5 7l4.9 3.6L12 4.5l3.6 6.1L20.5 7l-1.1 8.5z', 'none', st(2, 'currentColor')),
   };
   F.MI = function (id) { return svg(MI[id] || MI.core, '0 0 24 24'); };
 
   /* helpers */
-  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q'];
+  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v', 'a', 'x', 'k'];
   var who = function (id) { var a = F.agent(id); return { a: a, ti: TEAM_ORDER.indexOf(a.team), n: parseInt(a.id.slice(1), 10) - 1 }; };
 
   /* ---------- robot ---------- */
@@ -59,9 +60,17 @@ var F = (window.F = window.F || {});
 
   /* ---------- animals: one animal per team, ten looks each ---------- */
   var EYES = { std: [[15.5, 21.6], [24.5, 21.6]], frog: [[13.4, 13.8], [26.6, 13.8]] };
-  function eyesAt(pos, happy, col, r) {
+  var EYEPOS = { r: [[15.4, 21.4], [24.6, 21.4]], p: EYES.std, w: EYES.std, c: [[16, 21.4], [24, 21.4]], d: [[15.8, 22.6], [24.2, 22.6]], s: [[15.4, 21], [24.6, 21]], e: [[15.4, 21.2], [24.6, 21.2]], g: EYES.frog, b: [[15.8, 20.2], [24.2, 20.2]], q: [[15.5, 21.6], [24.5, 21.6]],
+    m: [[16.6, 23.2], [23.4, 23.2]], v: [[16.4, 20.8], [23.6, 20.8]], a: [[16.4, 23.4], [23.6, 23.4]], x: [[15.8, 20.6], [24.2, 20.6]], k: [[15.8, 21.6], [24.2, 21.6]] };
+  // look: 0 dot eyes, 1 happy eyes, 2 big sparkly eyes
+  function eyesAt(pos, look, col, r) {
     col = col || INK; r = r || 1.95;
-    return pos.map(function (e) { return happy ? p('M' + (e[0] - 2.1) + ' ' + (e[1] + .5) + 'q2.1-2.6 4.2 0', 'none', st(1.8, col)) : c(e[0], e[1], r, col) + c(e[0] + .65, e[1] - .65, r * .33, col === INK ? '#fff' : INK); }).join('');
+    var hi = col === INK ? '#fff' : INK;
+    return pos.map(function (e) {
+      if (look === 1) return p('M' + (e[0] - 2.1) + ' ' + (e[1] + .5) + 'q2.1-2.6 4.2 0', 'none', st(1.8, col));
+      if (look === 2) return c(e[0], e[1], r * 1.32, col) + c(e[0] + .8, e[1] - .9, r * .42, hi) + c(e[0] - .7, e[1] + .7, r * .2, hi);
+      return c(e[0], e[1], r, col) + c(e[0] + .65, e[1] - .65, r * .33, hi);
+    }).join('');
   }
   var ANIMAL = {
     r: function (h) { // owl
@@ -109,10 +118,35 @@ var F = (window.F = window.F || {});
         '<ellipse cx="20" cy="21.6" rx="10" ry="3.9" fill="#2a2a31"/>' + '<ellipse cx="20" cy="27.2" rx="5.2" ry="3.7" fill="' + CREAM + '"/>' +
         eyesAt([[15.5, 21.6], [24.5, 21.6]], h, '#ffffff', 1.4) + '<ellipse cx="20" cy="25.6" rx="1.7" ry="1.25" fill="' + INK + '"/>';
     },
+    m: function (h) { // sheep
+      var W = '#fbf8f2';
+      return '<ellipse cx="10.2" cy="23.6" rx="3.4" ry="1.9" fill="#f2d9c4" transform="rotate(-20 10.2 23.6)"/><ellipse cx="29.8" cy="23.6" rx="3.4" ry="1.9" fill="#f2d9c4" transform="rotate(20 29.8 23.6)"/>' +
+        c(13, 14.4, 4.4, W) + c(20, 11.6, 4.8, W) + c(27, 14.4, 4.4, W) + c(11.6, 19.6, 3.6, W) + c(28.4, 19.6, 3.6, W) +
+        '<ellipse cx="20" cy="24" rx="8" ry="8.6" fill="#f2d9c4"/>' + c(16.4, 16.6, 3.4, W) + c(23.6, 16.6, 3.4, W) + c(20, 15.6, 3.6, W) +
+        eyesAt(EYEPOS.m, h) + p('M18.8 26.8h2.4L20 28.2z', PINK) + p('M18.2 29.4q1.8 1.2 3.6 0', 'none', st(1.1));
+    },
+    v: function (h) { // monkey
+      return c(9.6, 21.4, 4.2, '#9a6a42') + c(30.4, 21.4, 4.2, '#9a6a42') + c(9.6, 21.4, 2.3, '#f2d2b0') + c(30.4, 21.4, 2.3, '#f2d2b0') + c(20, 21.4, 10.8, '#9a6a42') +
+        c(16.6, 20.6, 4.6, '#f2d2b0') + c(23.4, 20.6, 4.6, '#f2d2b0') + '<ellipse cx="20" cy="26.4" rx="7.2" ry="5" fill="#f2d2b0"/>' +
+        eyesAt(EYEPOS.v, h) + c(19, 25, .7, INK) + c(21, 25, .7, INK) + p('M16.8 27.8q3.2 2.6 6.4 0', 'none', st(1.4));
+    },
+    a: function (h) { // hedgehog
+      return p('M7 25 8.6 15.6l3.4 3 1.6-9.4 3.8 5.4L20 7l2.6 7.6 3.8-5.4 1.6 9.4 3.4-3L33 25z', '#8a6d55') +
+        '<ellipse cx="20" cy="24.4" rx="9.8" ry="8.4" fill="#f3dcc0"/>' + eyesAt(EYEPOS.a, h) + c(20, 26.6, 1.7, INK) + p('M17.6 29.4q2.4 1.4 4.8 0', 'none', st(1.1));
+    },
+    x: function (h) { // beaver
+      return c(11.8, 13.4, 3.2, '#a46b3f') + c(28.2, 13.4, 3.2, '#a46b3f') + c(20, 21.6, 10.8, '#a46b3f') +
+        '<ellipse cx="20" cy="26" rx="5.8" ry="4" fill="#e8c49c"/>' + eyesAt(EYEPOS.x, h) + '<ellipse cx="20" cy="24.2" rx="2.1" ry="1.5" fill="' + INK + '"/>' +
+        '<rect x="18.2" y="27.4" width="3.6" height="3.8" rx=".9" fill="#ffffff"/>' + p('M20 27.6v3.4', 'none', st(.8, '#c9b8a6'));
+    },
+    k: function (h) { // koala
+      return c(10.2, 15.2, 5.8, '#9aa3ad') + c(29.8, 15.2, 5.8, '#9aa3ad') + c(10.2, 15.2, 3.3, '#e9e6ef') + c(29.8, 15.2, 3.3, '#e9e6ef') + c(20, 22.2, 10.6, '#9aa3ad') +
+        eyesAt(EYEPOS.k, h) + '<ellipse cx="20" cy="25.2" rx="2.7" ry="3.4" fill="#2a2a31"/>';
+    },
   };
-  var TOP = { r: 9.2, p: 11, w: 11.2, c: 9.6, d: 12.8, s: 11, e: 11, g: 13.6, b: 11.2, q: 11.2 };
+  var TOP = { r: 9.2, p: 11, w: 11.2, c: 9.6, d: 12.8, s: 11, e: 11, g: 13.6, b: 11.2, q: 11.2, m: 8, v: 10.8, a: 8.2, x: 11, k: 11.8 };
   function accessory(team, k) {
-    var eyes = team === 'g' ? EYES.frog : team === 'd' ? [[15.8, 22.6], [24.2, 22.6]] : team === 'c' ? [[16, 21.4], [24, 21.4]] : EYES.std;
+    var eyes = EYEPOS[team] || EYES.std;
     var t = TOP[team];
     if (k === 1) return eyes.map(function (e) { return c(e[0], e[1], 3.4, 'none', st(1.4)); }).join('') + p('M' + (eyes[0][0] + 3.4) + ' ' + eyes[0][1] + 'H' + (eyes[1][0] - 3.4), 'none', st(1.4));
     if (k === 2) return p('M13 ' + (t + 1.4) + 'Q20 ' + (t - 7.4) + ' 27 ' + (t + 1.4) + 'z', INK) + p('M24.6 ' + (t + .6) + 'h5.4', 'none', st(2)) + c(20, t - 2.6, 1, 'var(--c, #ff4a1c)');
@@ -121,7 +155,7 @@ var F = (window.F = window.F || {});
     return '';
   }
   function animal(team, n) {
-    var acc = n % 5, happy = n >= 5;
+    var acc = n % 5, happy = n < 5 ? 0 : n < 10 ? 1 : 2;
     var blush = n % 2 === 1 && team !== 'c' && team !== 'e' ? c(12.6, 26, 1.7, PINK, ' opacity=".6"') + c(27.4, 26, 1.7, PINK, ' opacity=".6"') : '';
     return ANIMAL[team](happy) + blush + accessory(team, acc);
   }
@@ -138,6 +172,11 @@ var F = (window.F = window.F || {});
     g: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.2v4.6M5.2 12.5h4.6"/><circle cx="16" cy="11.4" r=".9" fill="currentColor"/><circle cx="18.2" cy="13.8" r=".9" fill="currentColor"/>',
     b: '<path d="M3.5 20.5h17M7 20.5v-6M12 20.5V9M17 20.5V4.5"/>',
     q: '<path d="M12 2.8 20 6v6c0 4.6-3.4 8.2-8 9.2-4.6-1-8-4.6-8-9.2V6z"/><path d="M8.4 12.2l2.6 2.6 4.6-5"/>',
+    m: '<path d="M9 18.5V5.6l10.5-2.1v12.6"/><circle cx="6.6" cy="18.5" r="2.5"/><circle cx="17" cy="16.1" r="2.5"/>',
+    v: '<rect x="2.8" y="5" width="18.4" height="14" rx="3.6"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+    a: '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.6"/><path d="M9.6 2.6v3.6M14.4 2.6v3.6M9.6 17.8v3.6M14.4 17.8v3.6M2.6 9.6h3.6M2.6 14.4h3.6M17.8 9.6h3.6M17.8 14.4h3.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+    x: '<path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/>',
+    k: '<path d="M3.5 11.6 12 4l8.5 7.6"/><path d="M5.8 10v9.6h12.4V10"/><path d="M10 19.6v-5h4v5"/>',
   };
   function pattern(n) {
     var W = '#ffffff', o = ' opacity=".26"', out = '', i, j;
@@ -154,12 +193,12 @@ var F = (window.F = window.F || {});
     return '<g opacity=".22">' + out + '</g>';
   }
   function emblem(team, n) {
-    var badge = n % 2 ? '<rect x="9.2" y="9.2" width="21.6" height="21.6" rx="7" fill="#ffffff"/>' : c(20, 20, 11.2, '#ffffff');
-    return pattern(n) + badge + '<g transform="translate(12.8 12.8) scale(.6)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--c, #2f6bff);color:var(--c, #2f6bff)">' + GLYPH[team] + '</g>';
+    var badge = n >= 10 ? p('M20 8.4 30 14.2v11.6L20 31.6 10 25.8V14.2z', '#ffffff', st(2.4, '#ffffff')) : n % 2 ? '<rect x="9.2" y="9.2" width="21.6" height="21.6" rx="7" fill="#ffffff"/>' : c(20, 20, 11.2, '#ffffff');
+    return pattern(n % 10) + badge + '<g transform="translate(12.8 12.8) scale(.6)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--c, #2f6bff);color:var(--c, #2f6bff)">' + GLYPH[team] + '</g>';
   }
 
   F.ICON_STYLES = [['robot', 'ロボット'], ['animal', '動物'], ['emblem', '記号']];
-  F.ANIMALS = { r: 'フクロウ', p: 'キツネ', w: 'ネコ', c: 'ペンギン', d: 'ウサギ', s: 'クマ', e: 'パンダ', g: 'カエル', b: 'イヌ', q: 'アライグマ' };
+  F.ANIMALS = { r: 'フクロウ', p: 'キツネ', w: 'ネコ', c: 'ペンギン', d: 'ウサギ', s: 'クマ', e: 'パンダ', g: 'カエル', b: 'イヌ', q: 'アライグマ', m: 'ヒツジ', v: 'サル', a: 'ハリネズミ', x: 'ビーバー', k: 'コアラ' };
   F.avatar = function (id, style) {
     var w = who(id);
     var body = style === 'animal' ? animal(w.a.team, w.n) : style === 'emblem' ? emblem(w.a.team, w.n) : robot(w.ti, w.n);
