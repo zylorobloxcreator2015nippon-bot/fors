@@ -20,6 +20,7 @@ var F = (window.F = window.F || {});
     flash: p('M13.2 2.5 5 13.6h6.1L10.3 21.5l8.4-11.4h-6.2z', 'currentColor'),
     core: c(8.3, 8.3, 2.9, 'currentColor') + c(15.7, 8.3, 2.9, 'currentColor') + c(8.3, 15.7, 2.9, 'currentColor') + c(15.7, 15.7, 2.9, 'currentColor'),
     titan: p('M12 2.6 20 7v9.4l-8 4.6-8-4.6V7z', 'none', st(2, 'currentColor')) + p('M8.6 12.2l2.4 2.4 4.5-4.8', 'none', st(2.2, 'currentColor')),
+    tsr: [3, 9, 15, 21].map(function (y) { return [3, 9, 15, 21].map(function (x) { return '<rect x="' + (x - 2.1) + '" y="' + (y - 2.1) + '" width="4.2" height="4.2" rx="1.3" fill="currentColor"' + ((x + y) % 12 === 0 ? '' : ' opacity=".55"') + '/>'; }).join(''); }).join(''),
     omega: p('M3.5 18.5h17M4.6 15.5 3.5 7l4.9 3.6L12 4.5l3.6 6.1L20.5 7l-1.1 8.5z', 'none', st(2, 'currentColor')),
   };
   F.MI = function (id) { return svg(MI[id] || MI.core, '0 0 24 24'); };

@@ -43,6 +43,7 @@ F.MODELS = [
   { id: 'core', name: 'FORS Core', sub: '最大4人のチーム', team: 4, cost: 6, tier: 'default', plan: 'free' },
   { id: 'titan', name: 'FORS Titan', sub: '最大8人＋チェック役', team: 8, cost: 11, tier: 'complex', plan: 'plus', review: true },
   { id: 'omega', name: 'FORS Omega', sub: '最大12人・チェックして手直し', team: 12, cost: 22, tier: 'complex', plan: 'max', review: true, revise: true },
+  { id: 'tsr', name: 'FORS TSR', sub: '48人の大チーム・チェックして手直し', team: 48, cost: 35, tier: 'complex', plan: 'forg', review: true, revise: true, squad: 4, flat: true },
 ];
 F.model = (id) => F.MODELS.find((m) => m.id === id) || F.MODELS[1];
 
@@ -52,7 +53,7 @@ F.PLANS = [
   { id: 'plus', name: 'Plus', x: 5, credits: 200, price: '¥1,500', perks: ['FORS Titanが使える', '1日200クレジット（5倍）'] },
   { id: 'pro', name: 'Pro', x: 10, credits: 400, price: '¥3,000', perks: ['Titan＋Web検索', '1日400クレジット（10倍）'] },
   { id: 'max', name: 'Max', x: 25, credits: 1000, price: '¥7,500', perks: ['最強のFORS Omega', 'Web検索', '1日1,000クレジット（25倍）'] },
-  { id: 'forg', name: 'FORG', x: 125, credits: 5000, price: '¥37,500', perks: ['FORS Omegaを思いきり使える', 'Web検索', '1日5,000クレジット（125倍）'] },
+  { id: 'forg', name: 'FORG', x: 125, credits: 5000, price: '¥37,500', perks: ['48人が動くFORS TSR', 'FORS Omegaも思いきり使える', 'Web検索', '1日5,000クレジット（125倍）'] },
 ];
 F.plan = (id) => F.PLANS.find((p) => p.id === id) || F.PLANS[0];
 F.planRank = (id) => F.PLANS.findIndex((p) => p.id === id);
