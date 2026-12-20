@@ -207,14 +207,14 @@ input { font: inherit; color: inherit; }
 
 /* plans */
 .bars { display: grid; gap: 12px; }
-.bar { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 14px; align-items: center; }
+.bar { display: grid; grid-template-columns: 70px minmax(0, 1fr) 72px; gap: 14px; align-items: center; }
 .bar b { font: 700 17px/1 var(--latin); }
 .bar .track { height: 18px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
 .bar .fill { height: 100%; border-radius: 99px; background: var(--acc); width: var(--w); transform-origin: left; }
 .reveal .bar .fill { transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
 .reveal.in .bar .fill { transform: none; }
 .bar span { font: 700 18px/1 var(--latin); text-align: right; }
-.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px 22px; display: grid; gap: 14px; align-content: start; position: relative; }
 .plan h3 { font: 700 24px/1 var(--latin); }
 .plan .x { font: 700 54px/1 var(--latin); letter-spacing: -.03em; }
@@ -222,10 +222,8 @@ input { font: inherit; color: inherit; }
 .plan .price { font-size: 13.5px; color: var(--ink2); }
 .plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14.5px; }
 .plan li { display: flex; gap: 8px; } .plan li::before { content: '✓'; color: var(--ok); font-weight: 700; }
-.plan.max { background: var(--inv); color: var(--inv-ink); border-color: var(--inv); --ink2: color-mix(in srgb, var(--inv-ink) 62%, transparent); }
+.plan.max { background: linear-gradient(165deg, #141418, #241632 60%, #33170e) padding-box, conic-gradient(from 0deg, #2f6bff, #12a37f, #ffb000, #ff4a1c, #d23cff, #2f6bff) border-box; border: 2px solid transparent; color: #f6f4ef; --ink2: rgba(246,244,239,.66); }
 .plan .flag { position: absolute; top: 18px; right: 18px; font: 700 11px/1 var(--latin); letter-spacing: .1em; padding: 6px 9px; border-radius: 99px; background: var(--acc); color: #fff; }
-@media (max-width: 1000px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .plans { grid-template-columns: minmax(0, 1fr); } }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
 th, td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--line); }
