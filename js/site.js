@@ -130,5 +130,13 @@
     if (saved !== 'robot') addEventListener('load', () => use(saved));
   }
 
+  // Dots page: filter by kind
+  const dbtn = $$('[data-dcat]');
+  dbtn.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.dcat;
+    dbtn.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.dcard').forEach((c) => { c.hidden = !!k && c.dataset.cat !== k; if (!c.hidden) c.classList.add('in'); });
+  }));
+
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();

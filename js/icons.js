@@ -7,6 +7,8 @@ var F = (window.F = window.F || {});
   var c = function (x, y, r, fill, extra) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + fa(fill) + (extra || '') + '/>'; };
   var p = function (d, fill, extra) { return '<path d="' + d + '"' + fa(fill || 'none') + (extra || '') + '/>'; };
   var st = function (w, col) { return ' stroke="' + (col || INK) + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"'; };
+  var GOLD = '#ffd76a';
+  var STAR = function (x, y, r, fill) { var pts = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; pts.push((x + Math.cos(a) * rr).toFixed(2) + ' ' + (y + Math.sin(a) * rr).toFixed(2)); } return '<path d="M' + pts.join('L') + 'Z"' + fa(fill) + '/>'; };
 
   /* logo: a commander in the middle with its team around it */
   var RING = ['#2f6bff', '#ff4a1c', '#ffb000', '#12a37f', '#d23cff', '#ff2f6d'];
@@ -21,13 +23,14 @@ var F = (window.F = window.F || {});
     core: c(8.3, 8.3, 2.9, 'currentColor') + c(15.7, 8.3, 2.9, 'currentColor') + c(8.3, 15.7, 2.9, 'currentColor') + c(15.7, 15.7, 2.9, 'currentColor'),
     titan: p('M12 2.6 20 7v9.4l-8 4.6-8-4.6V7z', 'none', st(2, 'currentColor')) + p('M8.6 12.2l2.4 2.4 4.5-4.8', 'none', st(2.2, 'currentColor')),
     tsr: [3, 9, 15, 21].map(function (y) { return [3, 9, 15, 21].map(function (x) { return '<rect x="' + (x - 2.1) + '" y="' + (y - 2.1) + '" width="4.2" height="4.2" rx="1.3" fill="currentColor"' + ((x + y) % 12 === 0 ? '' : ' opacity=".55"') + '/>'; }).join(''); }).join(''),
+    galaxy: STAR(12, 12, 4.6, 'currentColor') + [0, 1, 2, 3, 4, 5].map(function (i) { var a = i * Math.PI / 3 + .3; return c((12 + Math.cos(a) * 9).toFixed(2), (12 + Math.sin(a) * 9).toFixed(2), 1.3, 'currentColor', i % 2 ? ' opacity=".55"' : ''); }).join('') + '<ellipse cx="12" cy="12" rx="10.2" ry="4.2" fill="none" transform="rotate(-24 12 12)"' + st(1.2, 'currentColor') + ' opacity=".6"/>',
     jst: c(12, 12, 3.2, 'currentColor') + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return c((12 + Math.cos(a) * 8.4).toFixed(2), (12 + Math.sin(a) * 8.4).toFixed(2), 1.9, 'currentColor', i % 2 ? ' opacity=".6"' : ''); }).join('') + c(12, 12, 6, 'none', st(1.2, 'currentColor') + ' opacity=".5"'),
     omega: p('M3.5 18.5h17M4.6 15.5 3.5 7l4.9 3.6L12 4.5l3.6 6.1L20.5 7l-1.1 8.5z', 'none', st(2, 'currentColor')),
   };
   F.MI = function (id) { return svg(MI[id] || MI.core, '0 0 24 24'); };
 
   /* helpers */
-  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v', 'a', 'x', 'k'];
+  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v', 'a', 'x', 'k', 'z', 'y', 'u', 'o', 'n', 'l', 'j', 'h', 'i', 't'];
   var who = function (id) { var a = F.agent(id); return { a: a, ti: TEAM_ORDER.indexOf(a.team), n: parseInt(a.id.slice(1), 10) - 1 }; };
 
   /* ---------- robot ---------- */
@@ -154,6 +157,13 @@ var F = (window.F = window.F || {});
     if (k === 4) return p('M8.6 22.4a11.4 11.4 0 0 1 22.8 0', 'none', st(2.2)) + '<rect x="6.4" y="19.4" width="4" height="7.4" rx="1.8" fill="' + INK + '"/><rect x="29.6" y="19.4" width="4" height="7.4" rx="1.8" fill="' + INK + '"/>';
     return '';
   }
+  function eliteAnimal(team, base, n) {
+    var acc = [0, 1, 4][n % 3], look = Math.floor(n / 3) % 3, t = TOP[base];
+    var crown = p('M13.4 ' + (t + 2) + 'L14.4 ' + (t - 3.6) + 'l3.2 2.8L20 ' + (t - 5.2) + 'l2.4 4.4 3.2-2.8 1 5.6z', GOLD) + c(20, t - 5.2, 1, '#fff3c4') + c(14.4, t - 3.6, .8, '#fff3c4') + c(25.6, t - 3.6, .8, '#fff3c4');
+    var blush = n % 2 === 1 && base !== 'c' && base !== 'e' ? c(12.6, 26, 1.7, PINK, ' opacity=".6"') + c(27.4, 26, 1.7, PINK, ' opacity=".6"') : '';
+    var spark = n >= 9 ? STAR(33, 8, 3, GOLD) + STAR(7.4, 33, 2.2, GOLD) : '';
+    return spark + ANIMAL[base](look) + blush + accessory(base, acc) + crown;
+  }
   function animal(team, n) {
     var acc = n % 5, happy = n < 5 ? 0 : n < 10 ? 1 : 2;
     var blush = n % 2 === 1 && team !== 'c' && team !== 'e' ? c(12.6, 26, 1.7, PINK, ' opacity=".6"') + c(27.4, 26, 1.7, PINK, ' opacity=".6"') : '';
@@ -192,6 +202,10 @@ var F = (window.F = window.F || {});
     for (i = 0; i < 5; i++) for (j = 0; j < 5; j++) out += p('M' + (i * 8 + 4) + ' ' + (j * 8 + 1.6) + 'l3.4 5.6h-6.8z', W);
     return '<g opacity=".22">' + out + '</g>';
   }
+  function eliteEmblem(base, n) {
+    var badge = n === 10 ? c(20, 20, 11.4, GOLD) + c(20, 20, 11.4, 'none', st(1.6, '#fff3c4')) : STAR(20, 20.6, 14.6, GOLD);
+    return pattern(n % 10) + badge + '<g transform="translate(14.6 15.2) scale(.45)" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--c, #2b2d6e);color:var(--c, #2b2d6e)">' + GLYPH[base] + '</g>';
+  }
   function emblem(team, n) {
     var badge = n >= 10 ? p('M20 8.4 30 14.2v11.6L20 31.6 10 25.8V14.2z', '#ffffff', st(2.4, '#ffffff')) : n % 2 ? '<rect x="9.2" y="9.2" width="21.6" height="21.6" rx="7" fill="#ffffff"/>' : c(20, 20, 11.2, '#ffffff');
     return pattern(n % 10) + badge + '<g transform="translate(12.8 12.8) scale(.6)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--c, #2f6bff);color:var(--c, #2f6bff)">' + GLYPH[team] + '</g>';
@@ -200,8 +214,9 @@ var F = (window.F = window.F || {});
   F.ICON_STYLES = [['robot', 'ロボット'], ['animal', '動物'], ['emblem', '記号']];
   F.ANIMALS = { r: 'フクロウ', p: 'キツネ', w: 'ネコ', c: 'ペンギン', d: 'ウサギ', s: 'クマ', e: 'パンダ', g: 'カエル', b: 'イヌ', q: 'アライグマ', m: 'ヒツジ', v: 'サル', a: 'ハリネズミ', x: 'ビーバー', k: 'コアラ' };
   F.avatar = function (id, style) {
-    var w = who(id);
-    var body = style === 'animal' ? animal(w.a.team, w.n) : style === 'emblem' ? emblem(w.a.team, w.n) : robot(w.ti, w.n);
+    var w = who(id), base = w.a.elite ? F.team(w.a.team).base : null, body;
+    if (base) body = style === 'animal' ? eliteAnimal(w.a.team, base, w.n) : style === 'emblem' ? eliteEmblem(base, w.n) : robot(w.ti, w.n) + STAR(32.6, 7.6, 4.2, GOLD);
+    else body = style === 'animal' ? animal(w.a.team, w.n) : style === 'emblem' ? emblem(w.a.team, w.n) : robot(w.ti, w.n);
     return svg(body);
   };
 })();
