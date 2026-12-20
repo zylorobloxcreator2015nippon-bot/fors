@@ -49,7 +49,7 @@
       bubble.textContent = r.ask;
       say('できあがり', `${r.team.length}人のチームで作業しました`, true);
       cells.forEach((c, i) => c.classList.toggle('on', r.team.some((m) => m.i === i)));
-      chips.innerHTML = r.team.map((m) => `<span class="chip ok" style="--c:${m.c}"><span class="av"><span>${esc(m.name.slice(0, 2))}</span></span>${esc(m.name)}</span>`).join('');
+      chips.innerHTML = r.team.map((m) => `<span class="chip ok" style="--c:${m.c}"><span class="av">${m.svg}</span>${esc(m.name)}<i class="ck"></i></span>`).join('');
       answer.innerHTML = ansHTML(r, 1e9);
     }
     async function play(i) {
@@ -63,11 +63,12 @@
         chips.innerHTML = ''; answer.innerHTML = ''; status.innerHTML = '';
         for (let k = 0; k <= r.ask.length; k++) { bubble.innerHTML = esc(r.ask.slice(0, k)) + '<span class="caret"></span>'; await sleep(45, t); }
         bubble.textContent = r.ask;
+        demo.classList.add('busy');
         say('司令塔がチームを組んでいます', '100人の中から選んでいます');
         await sleep(700, t);
         for (const m of r.team) {
           cells[m.i].classList.add('on');
-          chips.insertAdjacentHTML('beforeend', `<span class="chip work" style="--c:${m.c}"><span class="av"><span>${esc(m.name.slice(0, 2))}</span></span>${esc(m.name)}</span>`);
+          chips.insertAdjacentHTML('beforeend', `<span class="chip work" style="--c:${m.c}"><span class="av">${m.svg}</span>${esc(m.name)}<i class="ck"></i></span>`);
           await sleep(380, t);
         }
         say('チームが手分けして作業しています', r.goal);
@@ -79,6 +80,7 @@
         const n = total(r);
         for (let k = 0; k <= n; k += 3) { answer.innerHTML = ansHTML(r, k) + '<span class="cur"></span>'; await sleep(28, t); }
         answer.innerHTML = ansHTML(r, n);
+        demo.classList.remove('busy');
         say('できあがり', `${r.team.length}人のチームで作業しました`, true);
         await sleep(4200, t);
         play((i + 1) % D.runs.length);
@@ -111,6 +113,21 @@
     const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); const pre = btns.find((b) => b.dataset.team && b.dataset.team === h); if (pre) { q.value = ''; pre.click(); } else apply(); };
     addEventListener('hashchange', fromHash);
     fromHash();
+  }
+
+  // icon style switch on the agents page
+  const seg = $$('[data-icons]');
+  if (seg.length) {
+    const use = (st) => {
+      if (!window.F || !F.avatar) return;
+      $$('.av[data-id]').forEach((el) => { el.innerHTML = F.avatar(el.dataset.id, st); });
+      seg.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.icons === st)));
+      try { localStorage.setItem('fors.site.icons', st); } catch (e) { /* storage may be off */ }
+    };
+    seg.forEach((b) => b.addEventListener('click', () => use(b.dataset.icons)));
+    let saved = 'robot';
+    try { saved = localStorage.getItem('fors.site.icons') || 'robot'; } catch (e) { /* ignore */ }
+    if (saved !== 'robot') addEventListener('load', () => use(saved));
   }
 
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
