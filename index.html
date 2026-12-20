@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORS AI agent — 100人のAIが、あなたのチームになる</title>
+<meta name="description" content="FORSは、お願いに合わせて100人の専門AIエージェントからチームを組み、手分けしてひとつの答えにまとめるAIエージェント。15人のDotsが毎日の小さな仕事もこなします。">
+<link rel="canonical" href="https://zylorobloxcreator2015nippon-bot.github.io/fors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FORS AI agent">
+<meta property="og:title" content="FORS AI agent — 100人のAIが、あなたのチームになる">
+<meta property="og:description" content="FORSは、お願いに合わせて100人の専門AIエージェントからチームを組み、手分けしてひとつの答えにまとめるAIエージェント。15人のDotsが毎日の小さな仕事もこなします。">
+<meta property="og:url" content="https://zylorobloxcreator2015nippon-bot.github.io/fors/">
+<meta property="og:image" content="https://zylorobloxcreator2015nippon-bot.github.io/fors/img/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="FORS ホーム"><span class="mark" aria-hidden="true"></span>FORS</a>
+    <nav aria-label="メイン"><a href="index.html#how">しくみ</a><a href="agents.html">エージェント</a><a href="dots.html">Dots</a><a href="plans.html">プラン</a><a href="faq.html">よくある質問</a><a href="start.html">はじめかた</a></nav>
+    <a class="btn acc" href="https://claude.ai/artifact/KZ7jvBYfQrCtFqpweiMawx" target="_blank" rel="noopener">FORSを開く<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-b" type="button" aria-expanded="false" aria-controls="mnav" aria-label="メニューを開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mnav" id="mnav"><a href="index.html#how">しくみ</a><a href="agents.html">エージェント</a><a href="dots.html">Dots</a><a href="plans.html">プラン</a><a href="faq.html">よくある質問</a><a href="start.html">はじめかた</a><a class="btn acc" href="https://claude.ai/artifact/KZ7jvBYfQrCtFqpweiMawx" target="_blank" rel="noopener">FORSを開く<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">FORS AI agent</p>
+      <h1>100人のAIが、<br><em>あなたのチーム</em>になる。</h1>
+      <p class="lead">FORSは、お願いに合わせて100人の専門エージェントからチームを組み、手分けして調べ・考え・作って、ひとつの答えにまとめるAIエージェントです。15人のDotsは、毎日の小さな仕事を自分でこなします。</p>
+      <div class="cta"><a class="btn" href="https://claude.ai/artifact/KZ7jvBYfQrCtFqpweiMawx" target="_blank" rel="noopener">FORSを開く<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#how">しくみを見る</a></div>
+      <p class="fine"><span>Freeプランは0円</span><span>スマホでも使える</span><span>Claudeの中で動く</span></p>
+    </div>
+    <div class="demo" id="demo" aria-label="FORSが動くようすのデモ">
+      <div class="demo-top"><span class="mark" aria-hidden="true"></span><b>FORS Omega</b><span class="tag">Demo</span></div>
+      <div class="bubble" aria-live="off"></div>
+      <div class="status"></div>
+      <div class="board" aria-hidden="true"></div>
+      <div class="chips"></div>
+      <div class="answer"></div>
+      <div class="demo-dots"></div>
+    </div>
+  </div>
+  <script type="application/json" id="demo-data">{"board": ["#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#2f6bff", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#ff4a1c", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#e0a100", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#12a37f", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#d23cff", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#00a2c7", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#7a8a00", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#ff2f6d", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#8c5a2b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b", "#5b5f6b"], "runs": [{"ask": "Robloxでアスレチックゲームを作りたい！", "goal": "ステージ・仕組み・スクリプトを考える", "team": [{"i": 74, "name": "Obby", "c": "#ff2f6d"}, {"i": 71, "name": "Stage", "c": "#ff2f6d"}, {"i": 33, "name": "Brick", "c": "#12a37f"}, {"i": 72, "name": "Tuner", "c": "#ff2f6d"}, {"i": 90, "name": "Critic", "c": "#5b5f6b"}], "title": "アスレチックゲームの作り方", "lines": ["ステージは「やさしい→ふつう→むずかしい」の3ゾーン", "チェックポイントを10段ごとに置いて、落ちてもすぐ再開", "動く足場はTweenServiceで往復（Luauの例つき）", "ゴールでクリアタイムを表示して、何度も遊びたくなる"]}, {"ask": "テスト前に「電流と電圧」をまとめて", "goal": "要点・覚え方・練習問題をつくる", "team": [{"i": 60, "name": "Tutor", "c": "#7a8a00"}, {"i": 52, "name": "Newton", "c": "#00a2c7"}, {"i": 63, "name": "Recall", "c": "#7a8a00"}, {"i": 61, "name": "Quiz", "c": "#7a8a00"}, {"i": 94, "name": "Truth", "c": "#5b5f6b"}], "title": "電流と電圧のまとめ", "lines": ["電圧(V)は電気を流そうとする力、電流(A)は流れる量", "オームの法則：電圧 = 抵抗 × 電流（V = R × I）", "直列はどこでも電流が同じ、並列はどこでも電圧が同じ", "練習問題3問と、ていねいな解き方つき"]}, {"ask": "文化祭の出し物を企画して", "goal": "アイデアから当日の流れまで決める", "team": [{"i": 13, "name": "Spark", "c": "#ff4a1c"}, {"i": 11, "name": "Blueprint", "c": "#ff4a1c"}, {"i": 15, "name": "Timeline", "c": "#ff4a1c"}, {"i": 86, "name": "Budget", "c": "#8c5a2b"}, {"i": 96, "name": "Persona", "c": "#5b5f6b"}], "title": "文化祭の出し物プラン", "lines": ["アイデア：教室まるごと謎解き脱出ゲーム（1回15分）", "準備は3週間：謎づくり → 飾りつけ → リハーサル", "予算のめやすと、100円ショップでそろう物リスト", "当日の係分担と、混んだときの整理券のくばり方"]}]}</script>
+</section>
+
+<section class="stats" aria-label="FORSの数字">
+  <div class="wrap">
+    <div class="stat"><b>100</b><span>人のエージェント</span></div>
+    <div class="stat"><b>10</b><span>の専門チーム</span></div>
+    <div class="stat"><b>15</b><span>人のDots</span></div>
+    <div class="stat"><b>4</b><span>つのモデル</span></div>
+    <div class="stat"><b>25<small style="font-size:.5em">倍</small></b><span>Maxプランの使用量</span></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">How it works</p><h2 class="h2">ひとつのお願いを、<br>チームで仕上げる。</h2><p class="lead">ひとりのAIが全部を考えるのではなく、得意な人が得意なところを受け持ちます。だから、答えがくわしく、まちがいにも気づきやすい。</p></div>
+    <div class="steps">
+      <article class="step rise"><div class="vis"><div class="vis-type">文化祭の出し物を<b>企画して</b></div></div><span class="n">01</span><h3>お願いを書く</h3><p>してほしいことを、ふつうの言葉で。「@名前」で、エージェントを指名することもできます。</p></article>
+      <article class="step rise"><div class="vis"><div class="vis-pick" aria-hidden="true"><i class="" style="--c:#2f6bff"></i><i class="" style="--c:#2f6bff"></i><i class="" style="--c:#2f6bff"></i><i class="" style="--c:#2f6bff"></i><i class="" style="--c:#2f6bff"></i><i class="" style="--c:#ff4a1c"></i><i class="" style="--c:#ff4a1c"></i><i class="" style="--c:#ff4a1c"></i><i class="" style="--c:#ff4a1c"></i><i class="" style="--c:#ff4a1c"></i><i class="" style="--c:#e0a100"></i><i class="" style="--c:#e0a100"></i><i class="" style="--c:#e0a100"></i><i class="" style="--c:#e0a100"></i><i class="" style="--c:#e0a100"></i><i class="" style="--c:#12a37f"></i><i class="" style="--c:#12a37f"></i><i class="" style="--c:#12a37f"></i><i class="" style="--c:#12a37f"></i><i class="" style="--c:#12a37f"></i><i class="" style="--c:#d23cff"></i><i class="" style="--c:#d23cff"></i><i class="" style="--c:#d23cff"></i><i class="" style="--c:#d23cff"></i><i class="" style="--c:#d23cff"></i><i class="" style="--c:#00a2c7"></i><i class="" style="--c:#00a2c7"></i><i class="" style="--c:#00a2c7"></i><i class="" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="" style="--c:#7a8a00"></i><i class="" style="--c:#7a8a00"></i><i class="" style="--c:#7a8a00"></i><i class="" style="--c:#7a8a00"></i><i class="" style="--c:#7a8a00"></i><i class="" style="--c:#ff2f6d"></i><i class="" style="--c:#ff2f6d"></i><i class="" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="" style="--c:#ff2f6d"></i><i class="" style="--c:#8c5a2b"></i><i class="" style="--c:#8c5a2b"></i><i class="" style="--c:#8c5a2b"></i><i class="" style="--c:#8c5a2b"></i><i class="" style="--c:#8c5a2b"></i><i class="" style="--c:#5b5f6b"></i><i class="" style="--c:#5b5f6b"></i><i class="" style="--c:#5b5f6b"></i><i class="" style="--c:#5b5f6b"></i><i class="" style="--c:#5b5f6b"></i></div></div><span class="n">02</span><h3>司令塔がチームを組む</h3><p>100人の中から、そのお願いに本当に役立つメンバーを選んで、それぞれの担当を決めます。</p></article>
+      <article class="step rise"><div class="vis"><div class="vis-work" aria-hidden="true"><i style="--c:#ff4a1c"></i><i style="--c:#2f6bff"></i><i style="--c:#12a37f"></i><i style="--c:#5b5f6b"></i></div></div><span class="n">03</span><h3>手分けして、確かめる</h3><p>選ばれたエージェントが同時に作業。上のモデルでは、チェック役がまちがいや足りない点を見つけて手直しします。</p></article>
+      <article class="step rise"><div class="vis"><div class="vis-one" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><span class="n">04</span><h3>ひとつの答えに</h3><p>まとめ役が、重なりをまとめて読みやすい答えに。チームの作業のようすは、いつでも開いて見られます。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec band">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">100 agents</p><h2 class="h2">10のチームに、<br>100人の専門家。</h2><p class="lead">リサーチ、プログラミング、ゲーム制作、勉強…。それぞれのチームに10人ずつ、得意なことがちがうエージェントがいます。</p></div>
+    <div class="teams"><a class="team rise" href="agents.html#r" style="--c:#2f6bff"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>リサーチ</b><small>Scout · Verity · Atlas ほか</small></a><a class="team rise" href="agents.html#p" style="--c:#ff4a1c"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>企画・戦略</b><small>Vision · Blueprint · Pivot ほか</small></a><a class="team rise" href="agents.html#w" style="--c:#e0a100"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>文章</b><small>Quill · Polish · Hook ほか</small></a><a class="team rise" href="agents.html#c" style="--c:#12a37f"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>プログラミング</b><small>Forge · Byte · Coil ほか</small></a><a class="team rise" href="agents.html#d" style="--c:#d23cff"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>デザイン</b><small>Canvas · Palette · Glyph ほか</small></a><a class="team rise" href="agents.html#s" style="--c:#00a2c7"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>数学・理科</b><small>Euler · Axiom · Newton ほか</small></a><a class="team rise" href="agents.html#e" style="--c:#7a8a00"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>勉強・解説</b><small>Tutor · Quiz · Note ほか</small></a><a class="team rise" href="agents.html#g" style="--c:#ff2f6d"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>ゲーム制作</b><small>Quest · Stage · Tuner ほか</small></a><a class="team rise" href="agents.html#b" style="--c:#8c5a2b"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>ビジネス</b><small>Venture · Market · Tag ほか</small></a><a class="team rise" href="agents.html#q" style="--c:#5b5f6b"><span class="sw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>チェック</b><small>Critic · Guard · Clarity ほか</small></a></div>
+    <p style="margin-top:32px"><a class="more" href="agents.html">100人全員を見る</a></p>
+  </div>
+</section>
+
+<section class="sec" id="dots">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Dots</p>
+      <h2 class="h2">毎日の小さな仕事は、<br>15人のDotsに。</h2>
+      <div class="dots-row" aria-hidden="true"><span class="dot blink" style="--c:#ffb000" aria-hidden="true"></span><span class="dot blink" style="--c:#ff4a1c" aria-hidden="true"></span><span class="dot blink" style="--c:#2f6bff" aria-hidden="true"></span><span class="dot blink" style="--c:#d23cff" aria-hidden="true"></span><span class="dot blink" style="--c:#12a37f" aria-hidden="true"></span><span class="dot blink" style="--c:#e2231a" aria-hidden="true"></span><span class="dot blink" style="--c:#00a2c7" aria-hidden="true"></span><span class="dot blink" style="--c:#8c5a2b" aria-hidden="true"></span><span class="dot blink" style="--c:#5b5f6b" aria-hidden="true"></span><span class="dot blink" style="--c:#7a8a00" aria-hidden="true"></span><span class="dot blink" style="--c:#ff2f6d" aria-hidden="true"></span><span class="dot blink" style="--c:#ff8a00" aria-hidden="true"></span><span class="dot blink" style="--c:#00b37e" aria-hidden="true"></span><span class="dot blink" style="--c:#3c3cff" aria-hidden="true"></span><span class="dot blink" style="--c:#6aa6ff" aria-hidden="true"></span></div>
+      <p class="lead">オンにしたDotsは、FORSを開いている間に時間になると自分で動いて、結果を「お知らせ」に届けます。</p>
+      <ul class="ticks"><li>朝のひとこと、今日のクイズ、英単語、Robloxのヒントなど15種類</li><li>仕事の中身も、動くタイミングも、自分で決められる</li><li>「あなたについて」を書くと、もっとあなたに合わせてくれる</li></ul>
+      <a class="more" href="dots.html">15人のDotsを見る</a>
+    </div>
+    <div class="inbox"><span class="caption">お知らせの例</span><div class="note rise"><span class="dot blink" style="--c:#ffb000" aria-hidden="true"></span><b>Sunny<small>朝のひとこと</small></b><p>おはよう！今日は「5分だけ机を片づける」から始めてみよう。気持ちよくスタートできるよ。</p></div><div class="note rise"><span class="dot blink" style="--c:#ff4a1c" aria-hidden="true"></span><b>Quizzy<small>今日のクイズ</small></b><p>Q. 光が1秒で進むきょりは、地球のおよそ何周ぶん？ ① 1周 ② 7周半 ③ 20周 ④ 100周</p></div><div class="note rise"><span class="dot blink" style="--c:#12a37f" aria-hidden="true"></span><b>Lexi<small>今日の英単語</small></b><p>brave（勇気のある）— She was brave enough to try. 彼女は思いきって挑戦した。</p></div><div class="note rise"><span class="dot blink" style="--c:#e2231a" aria-hidden="true"></span><b>Brick<small>Roblox制作のヒント</small></b><p>ドアをなめらかに開け閉めしたいなら、TweenServiceが便利。短いLuauの例つきで紹介するね。</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="models" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">Models</p><h2 class="h2">お願いに合わせて、<br>4つのモデル。</h2><p class="lead">すぐ答えてほしいときはFlash、じっくり仕上げたいときはOmega。画面の上で、いつでも切り替えられます。</p></div>
+    <div class="models"><article class="model rise"><div class="who" aria-hidden="true"><i style="--c:#2f6bff"></i></div><h3>FORS Flash</h3><p>1人のAIが、すぐに答える。ちょっとした質問や、早く知りたいときに。</p>
+<dl><div><dt>チーム</dt><dd>1人</dd></div><div><dt>チェック役</dt><dd>—</dd></div><div><dt>1回のめやす</dt><dd>約1クレジット</dd></div><div><dt>使えるプラン</dt><dd>Free</dd></div></dl></article><article class="model rise"><div class="who" aria-hidden="true"><i style="--c:#2f6bff"></i><i style="--c:#ff4a1c"></i><i style="--c:#e0a100"></i><i style="--c:#12a37f"></i></div><h3>FORS Core</h3><p>最大4人のチームで、ふだんのお願いをしっかり。Freeプランでも使えます。</p>
+<dl><div><dt>チーム</dt><dd>最大4人</dd></div><div><dt>チェック役</dt><dd>—</dd></div><div><dt>1回のめやす</dt><dd>約6クレジット</dd></div><div><dt>使えるプラン</dt><dd>Free</dd></div></dl></article><article class="model rise"><div class="who" aria-hidden="true"><i style="--c:#2f6bff"></i><i style="--c:#ff4a1c"></i><i style="--c:#e0a100"></i><i style="--c:#12a37f"></i><i style="--c:#d23cff"></i><i style="--c:#00a2c7"></i><i style="--c:#7a8a00"></i><i style="--c:#ff2f6d"></i></div><h3>FORS Titan</h3><p>最大8人のチームに、チェック役がつく。むずかしい課題や長い作品づくりに。</p>
+<dl><div><dt>チーム</dt><dd>最大8人</dd></div><div><dt>チェック役</dt><dd>あり</dd></div><div><dt>1回のめやす</dt><dd>約11クレジット</dd></div><div><dt>使えるプラン</dt><dd>Plus〜</dd></div></dl></article><article class="model rise top"><div class="who" aria-hidden="true"><i style="--c:#2f6bff"></i><i style="--c:#ff4a1c"></i><i style="--c:#e0a100"></i><i style="--c:#12a37f"></i><i style="--c:#d23cff"></i><i style="--c:#00a2c7"></i><i style="--c:#7a8a00"></i><i style="--c:#ff2f6d"></i><i style="--c:#8c5a2b"></i><i style="--c:#5b5f6b"></i><i style="--c:#2f6bff"></i><i style="--c:#ff2f6d"></i></div><h3>FORS Omega</h3><p>最大12人。チェック役の指摘をもとに手直しまでする、いちばん強いFORS。</p>
+<dl><div><dt>チーム</dt><dd>最大12人</dd></div><div><dt>チェック役</dt><dd>あり＋手直し</dd></div><div><dt>1回のめやす</dt><dd>約22クレジット</dd></div><div><dt>使えるプラン</dt><dd>Maxから</dd></div></dl></article></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap split">
+    <div><p class="eyebrow">Plans</p><h2 class="h2">たくさん使うなら、<br>最大25倍。</h2><p class="lead">AIが1回動くと1クレジット。Maxプランなら、1日1,000クレジット。Freeの25倍使えます。</p><p><a class="more" href="plans.html">プランをくらべる</a></p></div>
+    <div style="align-self:center"><div class="bars reveal"><div class="bar"><b>Free</b><div class="track"><div class="fill" style="--w:4.0%"></div></div><span>1倍</span></div><div class="bar"><b>Plus</b><div class="track"><div class="fill" style="--w:20.0%"></div></div><span>5倍</span></div><div class="bar"><b>Pro</b><div class="track"><div class="fill" style="--w:40.0%"></div></div><span>10倍</span></div><div class="bar"><b>Max</b><div class="track"><div class="fill" style="--w:100.0%"></div></div><span>25倍</span></div></div></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">Use cases</p><h2 class="h2">こんなことを、<br>頼んでみよう。</h2></div>
+    <div class="uses"><article class="use rise" style="--c:#7a8a00"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span><h3>勉強</h3><q>二次関数を、図を使ってやさしく教えて</q><small>Tutor · Euler · Step などが担当</small></article><article class="use rise" style="--c:#ff2f6d"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.8" r="1" fill="currentColor"/></svg></span><h3>ゲーム制作</h3><q>Robloxでショップの仕組みを作りたい</q><small>Quest · Mint · Brick などが担当</small></article><article class="use rise" style="--c:#12a37f"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span><h3>プログラミング</h3><q>JavaScriptでタイマーアプリを作って</q><small>Forge · Byte · Probe などが担当</small></article><article class="use rise" style="--c:#e0a100"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>文章</h3><q>友だちへの誕生日メッセージを3パターン</q><small>Quill · Tone · Letter などが担当</small></article><article class="use rise" style="--c:#ff4a1c"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><h3>企画・アイデア</h3><q>夏休みの自由研究のテーマを考えて</q><small>Spark · Prism · Blueprint などが担当</small></article><article class="use rise" style="--c:#2f6bff"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></span><h3>調べもの</h3><q>iPhoneとAndroidのちがいを表で比べて</q><small>Scout · Lens · Verity などが担当</small></article></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">FAQ</p><h2 class="h2">よくある質問</h2></div>
+    <div class="faq"><details class="rise"><summary>FORSって何？</summary><div class="a"><p>お願いに合わせて、100人のAIエージェントの中からチームを組み、手分けして答えを作るAIアプリです。15人のDotsが、毎日の小さな仕事も手伝います。FORSはClaudeの中で動きます。</p></div></details><details class="rise"><summary>お金はかかるの？</summary><div class="a"><p>Freeプランは0円です。いまは支払いの仕組みはなく、どのプランもFORSの中で無料で切り替えられる試作版です。ただし、実際に使える量は、あなたのClaudeの利用上限の範囲までです。</p></div></details><details class="rise"><summary>どうやって使うの？</summary><div class="a"><p>このサイトの「FORSを開く」ボタンを押すと、ClaudeのページでFORSが開きます。Claudeのアカウントでログインして使ってください。くわしくは<a href="start.html">はじめかた</a>を見てね。</p></div></details><details class="rise"><summary>Dotsは、FORSを閉じていても動くの？</summary><div class="a"><p>いいえ。Dotsが動くのは、FORSを開いている間だけです。開いたときに時間になっている仕事を、Dotsが順番に片づけます。</p></div></details></div>
+    <p style="margin-top:28px"><a class="more" href="faq.html">質問をもっと見る</a></p>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="board" aria-hidden="true"><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#2f6bff"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#ff4a1c"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#e0a100"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#12a37f"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#d23cff"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#00a2c7"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#7a8a00"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#ff2f6d"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#8c5a2b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i><i class="on" style="--c:#5b5f6b"></i></div>
+  <h2 class="h2">さあ、<br>あなたのチームを呼ぼう。</h2>
+  <p class="lead">お願いをひとつ書くだけで、100人の中からチームが集まります。</p>
+  <a class="btn acc" href="https://claude.ai/artifact/KZ7jvBYfQrCtFqpweiMawx" target="_blank" rel="noopener">FORSを開く<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="brandcol"><a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>FORS</a><p>100人のAIエージェントと15人のDotsが、あなたの勉強・ゲーム作り・アイデアづくりを手伝います。FORSはClaudeの中で動くAIアプリです。</p></div>
+    <div><h4>FORS</h4><ul><li><a href="index.html#how">しくみ</a></li><li><a href="agents.html">エージェント</a></li><li><a href="dots.html">Dots</a></li><li><a href="plans.html">プラン</a></li></ul></div>
+    <div><h4>サポート</h4><ul><li><a href="start.html">はじめかた</a></li><li><a href="faq.html">よくある質問</a></li><li><a href="start.html#safety">安全に使うために</a></li><li><a href="start.html#news">更新情報</a></li></ul></div>
+    <div class="copy"><span>© <span id="year">2026</span> FORS AI agent</span><span>AIはまちがえることがあります。大事なことは確かめてください。</span></div>
+  </div>
+</footer>
+</body>
+</html>

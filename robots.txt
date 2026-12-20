@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zylorobloxcreator2015nippon-bot.github.io/fors/sitemap.xml
