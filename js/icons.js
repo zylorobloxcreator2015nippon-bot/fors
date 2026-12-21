@@ -30,7 +30,7 @@ var F = (window.F = window.F || {});
   F.MI = function (id) { return svg(MI[id] || MI.core, '0 0 24 24'); };
 
   /* helpers */
-  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v', 'a', 'x', 'k', 'z', 'y', 'u', 'o', 'n', 'l', 'j', 'h', 'i', 't'];
+  var TEAM_ORDER = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v', 'a', 'x', 'k', 'z', 'y', 'u', 'o', 'n', 'l', 'j', 'h', 'i', 't', 'f'];
   var who = function (id) { var a = F.agent(id); return { a: a, ti: TEAM_ORDER.indexOf(a.team), n: parseInt(a.id.slice(1), 10) - 1 }; };
 
   /* ---------- robot ---------- */
@@ -211,11 +211,28 @@ var F = (window.F = window.F || {});
     return pattern(n % 10) + badge + '<g transform="translate(12.8 12.8) scale(.6)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--c, #2f6bff);color:var(--c, #2f6bff)">' + GLYPH[team] + '</g>';
   }
 
+  /* ---------- secret agents: neon on black, each with dark glasses ---------- */
+  var NEON = '#7cf7ff', NEON2 = '#c77dff';
+  var ring = function (n) { return '<rect x="1.6" y="1.6" width="36.8" height="36.8" rx="10.4" fill="none"' + st(1.5, n % 2 ? NEON2 : NEON) + ' opacity=".9"/>'; };
+  var shades = function (pos) { return pos.map(function (e) { return '<rect x="' + (e[0] - 3.4) + '" y="' + (e[1] - 2.3) + '" width="6.8" height="4.6" rx="2" fill="#0b0b12"/>'; }).join('') + p('M' + (pos[0][0] + 3.4) + ' ' + (pos[0][1] - .8) + 'H' + (pos[1][0] - 3.4), 'none', st(1.3, '#0b0b12')) + pos.map(function (e) { return p('M' + (e[0] - 2.2) + ' ' + (e[1] - 1) + 'h1.8', 'none', st(.9, NEON)); }).join(''); };
+  var KEY = '<circle cx="12" cy="9.6" r="3.4"/><path d="M10.6 12.4 9.4 20h5.2l-1.2-7.6"/>';
+  var SECRET_BASE = ['r', 'p', 'w', 'c', 'd', 's', 'e', 'g', 'b', 'q', 'm', 'v'];
+  function secretAvatar(style, n) {
+    if (style === 'animal') { var b = SECRET_BASE[n % 12]; return ANIMAL[b](0) + shades(EYEPOS[b] || EYES.std) + ring(n); }
+    if (style === 'emblem') {
+      var badge = n >= 10 ? p('M20 8.4 30 14.2v11.6L20 31.6 10 25.8V14.2z', '#14141f', st(1.8, NEON)) : n % 2 ? '<rect x="9.2" y="9.2" width="21.6" height="21.6" rx="7" fill="#14141f"' + st(1.8, NEON2) + '/>' : c(20, 20, 11.2, '#14141f', st(1.8, NEON));
+      return '<g style="filter:hue-rotate(160deg)">' + pattern(n % 10) + '</g>' + badge + '<g transform="translate(12.8 12.8) scale(.6)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:' + (n % 2 ? NEON2 : NEON) + '">' + KEY + '</g>';
+    }
+    return robot(n % 15, n) + '<rect x="12" y="17.4" width="16" height="5.6" rx="2.8" fill="#0b0b12"/>' + p('M14 20.2h12', 'none', st(1.6, n % 2 ? NEON2 : NEON)) + ring(n);
+  }
+  F.LOCKED = function () { return svg(c(20, 20, 12, '#1d1d2a') + p('M16 16.2a4.2 4.2 0 1 1 6 3.8c-1.2.6-2 1.4-2 2.6v1', 'none', st(2.4, '#8a8aa0')) + c(20, 27.4, 1.5, '#8a8aa0')); };
+
   F.ICON_STYLES = [['robot', 'ロボット'], ['animal', '動物'], ['emblem', '記号']];
   F.ANIMALS = { r: 'フクロウ', p: 'キツネ', w: 'ネコ', c: 'ペンギン', d: 'ウサギ', s: 'クマ', e: 'パンダ', g: 'カエル', b: 'イヌ', q: 'アライグマ', m: 'ヒツジ', v: 'サル', a: 'ハリネズミ', x: 'ビーバー', k: 'コアラ' };
   F.avatar = function (id, style) {
     var w = who(id), base = w.a.elite ? F.team(w.a.team).base : null, body;
-    if (base) body = style === 'animal' ? eliteAnimal(w.a.team, base, w.n) : style === 'emblem' ? eliteEmblem(base, w.n) : robot(w.ti, w.n) + STAR(32.6, 7.6, 4.2, GOLD);
+    if (w.a.secret) body = secretAvatar(style, w.n);
+    else if (base) body = style === 'animal' ? eliteAnimal(w.a.team, base, w.n) : style === 'emblem' ? eliteEmblem(base, w.n) : robot(w.ti, w.n) + STAR(32.6, 7.6, 4.2, GOLD);
     else body = style === 'animal' ? animal(w.a.team, w.n) : style === 'emblem' ? emblem(w.a.team, w.n) : robot(w.ti, w.n);
     return svg(body);
   };

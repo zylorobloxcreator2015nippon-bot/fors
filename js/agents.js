@@ -1,4 +1,4 @@
-/* FORS AI agent — 225 agents in 15 teams, 110 star agents for Ranstars, the FORS models and the plans. */
+/* FORS AI agent — 225 agents in 15 teams, 110 star agents for Ranstars, 12 secret agents behind a code, the FORS models and the plans. */
 var F = (window.F = window.F || {});
 F.TEAMS = [
   { id: 'r', name: 'リサーチ', c: '#2f6bff', a: [
@@ -102,7 +102,7 @@ F.TEAMS.push(
     ['Sualocin', '結論を一番わかりやすく'], ['Tiaki', '例え話でわかりやすく'], ['Alhena', '子どもにもわかる説明'], ['Tejat', '大事な点を強調する'], ['Mebsuta', '最後の仕上げ'] ] }
 );
 F.AGENTS = [];
-F.TEAMS.forEach((t) => t.a.forEach(([name, role, web], i) => F.AGENTS.push({ id: t.id + String(i + 1).padStart(2, '0'), team: t.id, name, role, web: !!web, elite: !!t.elite })));
+F.TEAMS.forEach((t) => t.a.forEach(([name, role, web], i) => F.AGENTS.push({ id: t.id + String(i + 1).padStart(2, '0'), team: t.id, name, role, web: !!web, elite: !!t.elite, secret: !!t.secret })));
 F.agent = (id) => F.AGENTS.find((a) => a.id === id) || null;
 F.team = (id) => F.TEAMS.find((t) => t.id === id) || null;
 
@@ -114,7 +114,7 @@ F.MODELS = [
   { id: 'omega', name: 'FORS Omega', sub: '最大12人・チェックして手直し', team: 12, cost: 22, tier: 'complex', plan: 'max', review: true, revise: true },
   { id: 'tsr', name: 'FORS TSR', sub: '48人の大チーム・チェックして手直し', team: 48, cost: 35, tier: 'complex', plan: 'forg', review: true, revise: true, squad: 4, flat: true },
   { id: 'jst', name: 'FORS JST', sub: '125人の超大チーム・部隊長が2段階でまとめる', team: 125, cost: 90, tier: 'complex', plan: 'studio', review: true, revise: true, squad: 5, flat: true, layered: 25 },
-  { id: 'galaxy', name: 'FORS Galaxy', sub: 'スター110人を含む335人全員が動く', team: 335, cost: 240, tier: 'complex', plan: 'ranstars', review: true, revise: true, squad: 8, flat: true, layered: 40, all: true },
+  { id: 'galaxy', name: 'FORS Galaxy', sub: 'スター110人を含む全員が動く', team: 335, cost: 240, tier: 'complex', plan: 'ranstars', review: true, revise: true, squad: 8, flat: true, layered: 40, all: true },
 ];
 F.model = (id) => F.MODELS.find((m) => m.id === id) || F.MODELS[1];
 
